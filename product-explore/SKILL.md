@@ -1,6 +1,6 @@
 ---
 name: product-explore
-description: Use this skill whenever the user wants to think through, explore, or develop a product idea or change to an app/repo — especially personal projects. Trigger on phrases like "help me think through this change", "I'm considering adding X", "explore this idea", "I want to add a feature to my app", "thinking about changing Y", "what do you think of this idea", or any similarly framed exploration of a not-yet-specified change before implementation. The skill takes a half-formed idea through fleshing out, gap-hunting, and red-teaming, with the goal of producing a markdown artifact suitable as input to spec-kit's /specify command. Do NOT use this skill for: requests to write code, debug existing code, or make changes to implementation; these are engineering tasks, not product exploration. Use this skill even if the user doesn't explicitly ask for "exploration" — if they're mulling over a product-level change to their own project, this skill applies.
+description: Use this skill whenever the user wants to think through, explore, or develop a product idea — whether a brand-new app/tool/PWA from scratch or a change to an existing app/repo. Especially personal projects. Trigger on phrases like "help me think through this change", "I'm considering adding X", "explore this idea", "help me explore this idea", "I want to add a feature", "what do you think of this idea", "I want to make an app that...", "I have an idea for a tool/app/PWA", "thinking about building X", or any similar exploration of a not-yet-specified product idea before implementation. The skill takes a half-formed idea through fleshing out, gap-hunting, and red-teaming, producing a markdown artifact suitable as input to spec-kit's /specify command. Do NOT use for writing code, debugging, or implementation changes — those are engineering tasks. Use even if the user doesn't say "explore" — if they're mulling over a product idea (new or existing), this skill applies.
 ---
 
 # Product Explore
@@ -112,6 +112,8 @@ After writing the file, tell the user the path and summarise in one line. Don't 
 
 ## Reading the repo
 
+If there's no repo yet (greenfield idea), skip this entirely — the user's pitch is the only source. Don't ask about a repo that doesn't exist.
+
 At skill start, silently read (one pass, cache for the session):
 - `README.md` in the repo root
 - All `.md` files directly in a `docs/` folder if one exists
@@ -126,6 +128,8 @@ If the repo has no README or docs folder, proceed anyway — the user's input is
 ## Invocation patterns
 
 **Explicit one-liner**: User runs the skill with a pitch like `/product-explore "adding offline mode to my reader app"`. Start in Ground phase with the pitch as seed.
+
+**Greenfield**: User pitches a brand-new project ("I want to build X", "I want to make an app that does Y"). No repo to read. Start in Ground phase with the pitch as seed; the absence of an existing codebase just means more work in Flesh out to make the idea concrete.
 
 **Natural phrasing**: User says something like "help me think through adding X to my app" or "I'm considering changing Y". Activate the skill and ask for a one-line pitch if it isn't already clear from their message.
 
