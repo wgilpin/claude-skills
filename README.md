@@ -30,6 +30,7 @@ Edits to SKILL.md in the repo are picked up live — no re-install needed.
 | Name | Trigger | Purpose |
 |------|---------|---------|
 | `product-explore` | "help me think through this change", "I'm considering adding X", or any mulling-over of a not-yet-specified change to a personal project | Take a half-formed product idea through flesh-out → gap-hunt → red-team, ending in a markdown artifact suitable as input to spec-kit's `/specify` |
+| `speckit-tdd-review` | After `/speckit-plan` and before `/speckit-tasks`, or "tdd review", "check test coverage in the plan", "audit the plan's tests" | Audit a spec-kit feature's test coverage against its requirements: map each FR / SC / acceptance scenario to a test in `plan.md`, flag gaps with regression risk in mind, and — after confirmation — surgically update `plan.md`. Requirements-coverage focus, not unit-test minutiae; accepts manual-walkthrough coverage where the project treats UI that way |
 
 Add new rows as skills are added.
 
